@@ -11,6 +11,13 @@ Cron-triggered agents burn tokens and create race conditions when they wake up j
 
 Zero runtime dependencies (Python 3.11+ stdlib only).
 
+
+## Demo Video
+
+[![Watch bb-change-gate demo](assets/demo-poster.png)](assets/demo.mp4)
+
+*[Watch the 18-second demo video (MP4)](assets/demo.mp4)*
+
 ## State Machine
 
 ```mermaid
