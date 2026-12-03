@@ -18,7 +18,7 @@ def _run_shell_command(cmd: str, env_extra: dict[str, str] | None = None) -> str
     env = os.environ.copy()
     if env_extra:
         env.update(env_extra)
-    proc = subprocess.run(cmd, shell=True, capture_output=True, text=True, env=env)
+    proc = subprocess.run(cmd, shell=True, capture_output=True, text=True, env=env, check=False)
     if proc.returncode != 0:
         raise GateError(f"command failed ({proc.returncode}): {proc.stderr.strip() or proc.stdout.strip()}")
     return proc.stdout.strip()
