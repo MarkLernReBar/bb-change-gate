@@ -8,6 +8,7 @@ from .gate import (
     GateError,
     fingerprint,
     read_state,
+    reset_gate,
     run_gate,
     write_state,
 )
@@ -18,6 +19,7 @@ __all__ = [
     "GateError",
     "fingerprint",
     "read_state",
+    "reset_gate",
     "run_gate",
     "write_state",
 ]

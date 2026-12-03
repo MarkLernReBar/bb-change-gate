@@ -226,5 +226,25 @@ def run_gate(
         )
 
 
+def reset_gate(gate: str, state_path: Path) -> bool:
+    """Clear a gate's stored checkpoint (processed fingerprint, running state, or failure latch).
+
+    Returns ``True`` if an entry existed and was removed, ``False`` otherwise.
+    """
+    if not gate.strip():
+        raise GateError("gate name must be non-empty")
+    lock_path = state_path.with_suffix(state_path.suffix + ".lock")
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with lock_path.open("a+", encoding="utf-8") as lock_file:
+        fcntl.flock(lock_file, fcntl.LOCK_EX)
+        state = read_state(state_path)
+        existed = gate in state["gates"]
+        if existed:
+            state["gates"].pop(gate, None)
+            state["updatedAt"] = _utc_now()
+            write_state(state_path, state)
+        return existed
+
+
 def decision_to_json(decision: GateDecision) -> str:
     return json.dumps(asdict(decision) | decision.to_dict(), sort_keys=True)

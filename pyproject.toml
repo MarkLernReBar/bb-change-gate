@@ -13,13 +13,16 @@ authors = [{name = "Mark Lerner"}]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ruff>=0.6.0"]
+dev = ["pytest>=8.0", "ruff>=0.6.0", "mypy>=1.10"]
 
 [project.scripts]
 change-gate = "bb_change_gate.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+bb_change_gate = ["py.typed"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

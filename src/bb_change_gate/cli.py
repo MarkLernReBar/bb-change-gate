@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from .gate import GateError, run_gate
+from .gate import GateError, reset_gate, run_gate
 
 
 def _run_shell_command(cmd: str, env_extra: dict[str, str] | None = None) -> str:
@@ -52,6 +52,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Shell command receiving CHANGE_GATE_RUN_ID and printing idle|active|error.",
     )
     parser.add_argument("--prime", action="store_true", help="Record fingerprint without spawning.")
+    parser.add_argument(
+        "--reset",
+        action="store_true",
+        help="Clear stored state/failure latch for --gate and exit.",
+    )
     parser.add_argument("--max-retries", type=int, default=1, help="Retries on unchanged error.")
     return parser
 
@@ -60,6 +65,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
+        if args.reset:
+            cleared = reset_gate(args.gate, args.state)
+            print(json.dumps({"gate": args.gate, "decision": "reset", "cleared": cleared}, sort_keys=True))
+            return 0
         inputs = load_inputs(args.input_file, args.input_cmd)
         if not args.prime and (not args.spawn_cmd or not args.status_cmd):
             raise GateError("--spawn-cmd and --status-cmd are required unless --prime is set")
