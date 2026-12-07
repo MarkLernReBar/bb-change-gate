@@ -5,7 +5,7 @@
 
 [![CI](https://github.com/MarkLernReBar/bb-change-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/MarkLernReBar/bb-change-gate/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
-![14 tests passing](https://img.shields.io/badge/tests-14%20passing-brightgreen.svg)
+![35 tests passing](https://img.shields.io/badge/tests-35%20passing-brightgreen.svg)
 ![stdlib only](https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen.svg)
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -36,7 +36,7 @@ A 5-minute cron fires `8,640` ticks per 30-day month per agent (`12` ticks per h
 
 ## Verify in 30 seconds
 
-Install with dev dependencies, run all 14 tests, and run the offline 5-tick proof with zero API keys:
+Install with dev dependencies, run all 35 tests, and run the offline 5-tick proof with zero API keys:
 
 ```bash
 pip install -e ".[dev]"

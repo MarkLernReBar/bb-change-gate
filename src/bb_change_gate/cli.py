@@ -26,7 +26,13 @@ def _run_shell_command(cmd: str, env_extra: dict[str, str] | None = None) -> str
 
 def load_inputs(input_file: str | None, input_cmd: str | None) -> Any:
     if input_file:
-        raw = sys.stdin.read() if input_file == "-" else Path(input_file).read_text(encoding="utf-8")
+        if input_file == "-":
+            raw = sys.stdin.read()
+        else:
+            try:
+                raw = Path(input_file).read_text(encoding="utf-8")
+            except OSError as exc:
+                raise GateError(f"input file unreadable: {input_file}") from exc
     elif input_cmd:
         raw = _run_shell_command(input_cmd)
     else:
